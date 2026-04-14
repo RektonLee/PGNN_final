@@ -114,6 +114,22 @@
 
 这个分析可以支撑一个更 solid 的叙事：模型不是随机错，而是在 family-level OOD 下保守预测极端 kcat。
 
+### 1.3.1 EC-specific calibration 诊断可用
+
+来源：`results/ec_calibration/`
+
+这一步用 corrected EC-aligned predictions，不重训模型。
+
+关键事实：
+
+1. 各主要 EC 的 calibration slope 都明显低于 1：EC1 0.242、EC2 0.425、EC3 0.406、EC4 0.277、EC5 0.303、EC6 0.394。
+2. EC5 high true-kcat tertile 的平均 bias = -2.755 log units。
+3. EC5 的问题不是完全没有排序信号，而是高 kcat 样本被严重低估，因此 Pearson 高但 R2/MAE 差。
+
+论文口径：
+
+> EC-wise heterogeneity is partly driven by class-dependent calibration and dynamic-range compression; EC5 is a representative case where trend correlation remains positive but high-rate samples are systematically under-predicted.
+
 ### 1.4 docking confidence 结果可用，但要换解释
 
 来源：`results/docking_robustness/docking_robustness.json`
@@ -265,7 +281,7 @@ DiffDock confidence 与绝对误差几乎无相关：
 
 ### 4.3 应主动降调的 claim
 
-1. 不说“solves kcat prediction”。
+1. 不说模型已经解决 kcat prediction。
 2. 不说 docking 质量对任务无关。
 3. 不说 IG 已经证明催化机制。
 4. 不说所有 EC 类别都强泛化。

@@ -239,7 +239,7 @@ The graph representation combines binary categorical indicators, count-like elec
 \subsection{EC-wise Performance Analysis}
 \label{sec:ec_analysis}
 
-To further understand model behavior across enzyme classes, we analyzed performance metrics by EC number on the 40\% homology test set using the same prediction file as the main evaluation. This analysis covers all 898 test samples with EC labels in the processed dataset. Table~\ref{tab:ec_wise} shows that behavior is heterogeneous across EC classes: EC 2 and EC 6 show relatively favorable performance, whereas EC 5 maintains high correlation but has weak $R^2$ and high MAE. We interpret this as descriptive evidence of EC-dependent calibration and sample-size effects, not as proof that all enzyme classes generalize equally well.
+To further understand model behavior across enzyme classes, we analyzed performance metrics by EC number on the 40\% homology test set using the same prediction file as the main evaluation. This analysis covers all 898 test samples with EC labels in the processed dataset. Table~\ref{tab:ec_wise} shows that behavior is heterogeneous across EC classes: EC 2 and EC 6 show relatively favorable performance, whereas EC 5 maintains high correlation but has weak $R^2$ and high MAE. A follow-up calibration diagnostic showed that EC 5 has strong under-prediction in its high-rate tertile, consistent with the broader dynamic-range compression observed in the full test set. We interpret these results as descriptive evidence of EC-dependent calibration and sample-size effects, not as proof that all enzyme classes generalize equally well.
 
 \begin{table}[h]
 \centering

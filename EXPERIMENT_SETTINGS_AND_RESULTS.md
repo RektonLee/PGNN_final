@@ -257,6 +257,32 @@ corrected EC 核心结果：
 - EC5 高 Pearson 但 R2/MAE 差，提示 calibration bias 或小样本不稳定。
 - EC7 只有 1 个样本，不做 per-class metric。
 
+### 3.3.1 EC-specific calibration diagnostics
+
+| 文件 | 用途 |
+|---|---|
+| `scripts/analyze_ec_calibration.py` | EC-specific calibration/bias 分析脚本 |
+| `results/ec_calibration/ec_calibration_summary.csv` | EC-specific bias、calibration slope、true-tertile bias 表 |
+| `results/ec_calibration/ec_calibration_summary.json` | JSON 版本 |
+| `results/ec_calibration/fig_ec_calibration_diagnostics.png` | EC-specific calibration 图 |
+
+核心数字：
+
+| EC | N | Mean bias | Calibration slope | High-tertile bias | MAE | Pearson r | R2 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| EC1 | 703 | -0.063 | 0.242 | -1.270 | 0.900 | 0.667 | 0.350 |
+| EC2 | 67 | -0.224 | 0.425 | -0.764 | 0.559 | 0.773 | 0.503 |
+| EC3 | 36 | -0.648 | 0.406 | -1.523 | 0.932 | 0.885 | 0.376 |
+| EC4 | 42 | -0.217 | 0.277 | -1.651 | 1.047 | 0.813 | 0.422 |
+| EC5 | 31 | -1.178 | 0.303 | -2.755 | 1.383 | 0.843 | 0.059 |
+| EC6 | 18 | -0.187 | 0.394 | -1.322 | 0.932 | 0.973 | 0.615 |
+
+解释：
+
+- 所有主要 EC 的 calibration slope 都低于 0.5，说明 dynamic-range compression 不是全局平均造成的偶然现象。
+- EC5 的 high true-kcat tertile 平均低估 2.755 log units，是“Pearson 高但 R2/MAE 差”的具体原因。
+- 这能支持论文把 EC-wise 结果写成 calibration/sample-support failure mode，而不是简单说某类酶失败。
+
 ### 3.4 docking robustness
 
 | 文件 | 用途 |

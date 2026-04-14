@@ -121,7 +121,38 @@
 
 ![Corrected EC-wise performance](results/ec_analysis_corrected/fig_ec_wise_performance_corrected.png)
 
-### 2.4 Docking robustness 口径修正
+### 2.4 新增 EC-specific calibration 分析
+
+新增脚本：`scripts/analyze_ec_calibration.py`
+
+新增结果：
+
+- `results/ec_calibration/ec_calibration_summary.csv`
+- `results/ec_calibration/ec_calibration_summary.json`
+- `results/ec_calibration/fig_ec_calibration_diagnostics.png`
+
+核心发现：
+
+| EC | Calibration slope | High-tertile bias | 解释 |
+|---|---:|---:|---|
+| EC1 | 0.242 | -1.270 | 主体 EC 中也存在动态范围压缩 |
+| EC2 | 0.425 | -0.764 | 相对较好，但 slope 仍低于 1 |
+| EC3 | 0.406 | -1.523 | trend 强但高值低估 |
+| EC4 | 0.277 | -1.651 | 高值低估明显 |
+| EC5 | 0.303 | -2.755 | 解释 Pearson 高但 R2/MAE 差 |
+| EC6 | 0.394 | -1.322 | 小样本 trend 强，但高值仍低估 |
+
+解释口径：
+
+- EC5 不是随机失败，而是严重 under-prediction 高 true-kcat 样本。
+- EC-wise 的问题本质上是 calibration/sample-support issue。
+- 这增强了论文的 failure-mode analysis。
+
+图：
+
+![EC-specific calibration diagnostics](results/ec_calibration/fig_ec_calibration_diagnostics.png)
+
+### 2.5 Docking robustness 口径修正
 
 来源：`results/docking_robustness/docking_robustness.json`
 

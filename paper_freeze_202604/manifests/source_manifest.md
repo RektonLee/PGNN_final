@@ -1,6 +1,6 @@
 # Source Manifest
 
-Generated: 2026-04-14T23:57:36+08:00
+Generated: 2026-04-15T00:12:06+08:00
 
 ## Files
 - `paper_freeze_202604/README.md`
@@ -9,12 +9,18 @@ Generated: 2026-04-14T23:57:36+08:00
 - `paper_freeze_202604/figures/main/fig_ec_wise_performance_corrected.png`
 - `paper_freeze_202604/figures/main/test_kcat_prediction_scatter.png`
 - `paper_freeze_202604/figures/main/visualize.png`
+- `paper_freeze_202604/figures/supplementary/fig_ec_calibration_diagnostics.png`
 - `paper_freeze_202604/figures/supplementary/fig_prediction_bias_calibration.png`
 - `paper_freeze_202604/manifests/checksums.sha256`
+- `paper_freeze_202604/manifests/deprecated_results.md`
 - `paper_freeze_202604/manifests/experiment_settings_and_results.md`
+- `paper_freeze_202604/manifests/figure_manifest.md`
 - `paper_freeze_202604/manifests/group_meeting_report_20260415.md`
+- `paper_freeze_202604/manifests/novelty_and_claim_evidence_matrix.md`
 - `paper_freeze_202604/manifests/paper_explainer_for_talk_and_rebuttal.md`
+- `paper_freeze_202604/manifests/project_clear_mind_20260413.md`
 - `paper_freeze_202604/manifests/project_deep_context_for_human_and_ai.md`
+- `paper_freeze_202604/manifests/result_manifest.md`
 - `paper_freeze_202604/manifests/source_manifest.md`
 - `paper_freeze_202604/manuscript/gemini.pdf`
 - `paper_freeze_202604/manuscript/gemini.tex`
@@ -22,11 +28,14 @@ Generated: 2026-04-14T23:57:36+08:00
 - `paper_freeze_202604/results_core/baseline_significance.json`
 - `paper_freeze_202604/results_core/bias_calibration_summary.json`
 - `paper_freeze_202604/results_core/docking_robustness.json`
+- `paper_freeze_202604/results_core/ec_calibration_summary.csv`
+- `paper_freeze_202604/results_core/ec_calibration_summary.json`
 - `paper_freeze_202604/results_core/ec_wise_corrected.csv`
 - `paper_freeze_202604/results_core/hom40_metrics.json`
 - `paper_freeze_202604/results_core/hom40_predictions.csv`
 - `paper_freeze_202604/results_core/true_kcat_bin_bias.csv`
 - `paper_freeze_202604/scripts_reproduce/analyze_docking_robustness.py`
+- `paper_freeze_202604/scripts_reproduce/analyze_ec_calibration.py`
 - `paper_freeze_202604/scripts_reproduce/analyze_ec_performance_from_predictions.py`
 - `paper_freeze_202604/scripts_reproduce/analyze_prediction_bias.py`
 - `paper_freeze_202604/scripts_reproduce/analyze_significance.py`

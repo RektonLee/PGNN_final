@@ -524,6 +524,21 @@ paper_freeze_202604/
 - EC-wise behavior is heterogeneous。
 - 这不是失败，而是对任务难度的诚实展示。
 
+EC-specific calibration 进一步支持这个解释：
+
+来源：`results/ec_calibration/`
+
+| EC | Calibration slope | High true-kcat tertile bias | 解释 |
+|---|---:|---:|---|
+| EC1 | 0.242 | -1.270 | 主体 EC 中存在明显动态范围压缩 |
+| EC2 | 0.425 | -0.764 | 相对较好，但仍低于理想 slope=1 |
+| EC3 | 0.406 | -1.523 | trend 强，极端高值仍被低估 |
+| EC4 | 0.277 | -1.651 | 动态范围压缩明显 |
+| EC5 | 0.303 | -2.755 | 解释其 Pearson 高但 R2/MAE 差 |
+| EC6 | 0.394 | -1.322 | 小样本下 trend 强，但仍低估高值 |
+
+这组结果使 EC-wise 讨论更 solid：模型不是在 EC5 上“完全随机错”，而是保留部分排序信号但严重低估高 kcat 样本。
+
 彻底解决方案：
 
 - 每个 EC 内做 calibration plots。

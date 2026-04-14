@@ -19,11 +19,14 @@ It does not contain raw datasets, model checkpoints, docking caches, or training
 - `results_core/ec_wise_corrected.csv`: corrected EC-wise metrics aligned to the main prediction file
 - `results_core/true_kcat_bin_bias.csv`: true-kcat quantile bias/calibration table
 - `results_core/bias_calibration_summary.json`: summary for prediction dynamic-range compression
+- `results_core/ec_calibration_summary.csv`: EC-specific calibration/bias diagnostics
+- `results_core/ec_calibration_summary.json`: JSON version of EC-specific calibration diagnostics
 
 ## Reproduction scripts
 
 - `scripts_reproduce/analyze_ec_performance_from_predictions.py`
 - `scripts_reproduce/analyze_prediction_bias.py`
+- `scripts_reproduce/analyze_ec_calibration.py`
 - Optional copied scripts if present: `analyze_significance.py`, `analyze_docking_robustness.py`
 
 ## Revision stance

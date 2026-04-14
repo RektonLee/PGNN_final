@@ -268,6 +268,21 @@ This post-hoc calibration diagnostic uses the same 898 predictions as the 40% ho
 | 1.96 to 2.54 | 90 | 2.267 | 0.982 | -1.285 | 1.285 | 1.657 |
 | 2.54 to 6.03 | 90 | 3.280 | 1.237 | -2.044 | 2.044 | 3.146 |
 
+### Table S9: EC-specific calibration diagnostics
+
+This post-hoc diagnostic uses `results/ec_analysis_corrected/ec_aligned_predictions.csv`. The calibration slope is the slope of a linear fit from true $\log_{10}(k_{cat})$ to predicted $\log_{10}(k_{cat})$ within each EC class. Slopes below 1 indicate compressed prediction dynamic range. High-tertile bias is the mean residual (predicted minus true) among samples in the highest true-kcat tertile within that EC class.
+
+| EC class | N | Mean bias | Calibration slope | High-tertile bias | MAE | Pearson r | R² |
+|----------|---:|----------:|------------------:|------------------:|----:|----------:|---:|
+| EC 1 | 703 | -0.063 | 0.242 | -1.270 | 0.900 | 0.667 | 0.350 |
+| EC 2 | 67 | -0.224 | 0.425 | -0.764 | 0.559 | 0.773 | 0.503 |
+| EC 3 | 36 | -0.648 | 0.406 | -1.523 | 0.932 | 0.885 | 0.376 |
+| EC 4 | 42 | -0.217 | 0.277 | -1.651 | 1.047 | 0.813 | 0.422 |
+| EC 5 | 31 | -1.178 | 0.303 | -2.755 | 1.383 | 0.843 | 0.059 |
+| EC 6 | 18 | -0.187 | 0.394 | -1.322 | 0.932 | 0.973 | 0.615 |
+
+EC 5 is the clearest example where high rank/trend correlation coexists with poor absolute calibration: its high true-kcat tertile is under-predicted by 2.755 log units on average. This supports the main-text interpretation that EC-wise differences reflect calibration and sample-support effects rather than uniformly strong per-class generalization.
+
 ---
 
 ## Supplementary Figures
@@ -319,6 +334,14 @@ This post-hoc calibration diagnostic uses the same 898 predictions as the 40% ho
 - Left: scatter plot with true-kcat quantile-bin means overlaid against the ideal calibration diagonal
 - Right: mean residual and MAE across true-kcat quantile bins
 - Supports the interpretation that homology-split errors are partly driven by dynamic-range compression rather than random noise alone
+
+### Figure S8: EC-specific Calibration Diagnostics
+
+`results/ec_calibration/fig_ec_calibration_diagnostics.png`
+
+- Mean true and predicted $\log_{10}(k_{cat})$ by EC class
+- EC-specific mean bias and calibration slopes
+- Pearson-vs-$R^2$ panel showing cases where trend preservation and absolute calibration diverge
 
 ---
 

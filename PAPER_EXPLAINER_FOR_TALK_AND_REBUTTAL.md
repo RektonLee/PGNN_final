@@ -269,6 +269,12 @@ Discussion 的核心不是“再夸模型”，而是说：
 
 > EC-wise 分析说明模型在不同酶类上的表现不均一。EC2 和 EC6 相对较好；EC5 虽然 Pearson 高，但 R2 很低、MAE 高，说明趋势可能还在，但校准差或小样本不稳定。我们不把这张图讲成所有 EC 都强泛化，而是讲成 heterogeneous behavior and calibration challenge。
 
+新增 EC calibration 讲法：
+
+> 我们进一步检查了每个 EC 内部的 calibration slope 和 true-kcat tertile bias。所有主要 EC 的 slope 都明显低于 1，说明模型在不同类别中都有 dynamic-range compression。EC5 最典型：Pearson 仍有 0.843，但高 true-kcat tertile 平均低估 2.755 log units，所以它的问题主要是绝对校准而不是完全没有排序信号。
+
+这个补充让 EC-wise 结果更容易 defend：它不是“某张图不好看”，而是一个具体可解释的 failure mode。
+
 ### 4.7 Interpretability / saliency
 
 文件：`paperwriting/visualize.png`
