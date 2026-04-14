@@ -1,6 +1,6 @@
 # Source Manifest
 
-Generated: 2026-04-14T15:44:58+08:00
+Generated: 2026-04-14T23:57:36+08:00
 
 ## Files
 - `paper_freeze_202604/README.md`
@@ -12,6 +12,8 @@ Generated: 2026-04-14T15:44:58+08:00
 - `paper_freeze_202604/figures/supplementary/fig_prediction_bias_calibration.png`
 - `paper_freeze_202604/manifests/checksums.sha256`
 - `paper_freeze_202604/manifests/experiment_settings_and_results.md`
+- `paper_freeze_202604/manifests/group_meeting_report_20260415.md`
+- `paper_freeze_202604/manifests/paper_explainer_for_talk_and_rebuttal.md`
 - `paper_freeze_202604/manifests/project_deep_context_for_human_and_ai.md`
 - `paper_freeze_202604/manifests/source_manifest.md`
 - `paper_freeze_202604/manuscript/gemini.pdf`
