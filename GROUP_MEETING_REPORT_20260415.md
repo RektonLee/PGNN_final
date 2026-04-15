@@ -6,6 +6,23 @@
 
 ---
 
+## 0. 给导师的简短汇报口径
+
+这次主要是把上次组会指出的几个风险点补了一轮，没有重训主模型，也没有把结果包装得更漂亮。整体结果确实不是特别理想，尤其是 homology split 下的 R2 和极端 kcat 绝对误差仍然有限；但我补了更系统的 failure-mode 分析，让论文从“单纯报分数”变成“预测结果 + 错误来源 + 方法边界”的叙事。
+
+具体做了四件事：
+
+1. **EC-wise 旧图重做**：撤掉旧的错误 EC 图和漂亮但不可信的旧表，改用与主 prediction 对齐的 corrected EC-wise 结果。
+2. **confidence/error 重新解释**：不再说 docking confidence 和误差存在机制关系，而是证明 DiffDock confidence 不能作为 downstream error proxy。
+3. **IG 解释性降调**：不再写强百分比机制 claim，把 Integrated Gradients 改成 exploratory，并在 limitation 里说明 mixed-scale/categorical features 的问题。
+4. **新增 calibration/failure analysis**：补了 true-kcat 分箱 bias 和 EC-specific calibration，说明模型主要问题是 dynamic-range compression，尤其高 kcat 样本被系统性低估。
+
+现在论文的卖点不是“结果特别好”，而是：
+
+> PocketGNN 在 homology-aware test 上仍保留趋势信号；同时我们清楚展示了它的校准问题、EC 类别差异和解释性边界。这使论文更诚实，也更容易 defend。
+
+---
+
 ## 1. 本周核心结论
 
 ### 1.1 论文主线已重新收束
@@ -240,6 +257,7 @@
 6. Interpretability 降级为 exploratory + qualitative case。
 7. Limitations 增加 feature scaling and attribution。
 8. Conclusion 强调 heterogeneity 和 calibration challenge。
+9. 新增主文 `Failure-Mode Diagnostics` 小节和诊断表，把 dynamic-range compression、confidence proxy failure、EC5 calibration failure 放在一起讲。
 
 ### 4.2 `paperwriting/supplementary_info.md`
 

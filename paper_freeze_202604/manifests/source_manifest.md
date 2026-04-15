@@ -1,6 +1,6 @@
 # Source Manifest
 
-Generated: 2026-04-15T00:12:06+08:00
+Generated: 2026-04-15T15:13:36+08:00
 
 ## Files
 - `paper_freeze_202604/README.md`
@@ -11,6 +11,7 @@ Generated: 2026-04-15T00:12:06+08:00
 - `paper_freeze_202604/figures/main/visualize.png`
 - `paper_freeze_202604/figures/supplementary/fig_ec_calibration_diagnostics.png`
 - `paper_freeze_202604/figures/supplementary/fig_prediction_bias_calibration.png`
+- `paper_freeze_202604/manifests/advisor_update_20260415.md`
 - `paper_freeze_202604/manifests/checksums.sha256`
 - `paper_freeze_202604/manifests/deprecated_results.md`
 - `paper_freeze_202604/manifests/experiment_settings_and_results.md`

@@ -211,8 +211,6 @@ CataPro overlap & \textbf{PocketGNN (ours)} & 1455 & \textbf{0.868} & \textbf{0.
 
 Figure~\ref{fig:scatter} visualizes the correlation between predicted and ground-truth values on the homology-split test set ($r=0.716$), showing coherent clustering along the diagonal despite the challenging OOD setting.
 
-As a calibration diagnostic, we also binned the 898 homology-split test predictions by true $\log_{10}(k_{\text{cat}})$ values. The model shows a regression-to-the-mean pattern: very low-rate enzymes tend to be over-predicted, whereas very high-rate enzymes tend to be under-predicted. This explains why the model can preserve a useful rank/trend signal while still showing moderate $R^2$ and large errors in the extreme kinetic ranges.
-
 To test whether these gains hold across sample strata, we further partitioned the shared-sample comparisons by enzyme sequence length and ligand heavy-atom count. PocketGNN remained significantly better than CatPred in every tertile (Pearson advantage 0.207--0.286; MAE advantage 0.391--0.547) and also consistently outperformed CataPro in every tertile (Pearson advantage 0.158--0.227; MAE advantage 0.355--0.433), with all within-bin permutation tests yielding $p=0.0005$. These stratified results indicate that the improvement is not confined to one narrow region of sequence or substrate complexity.
 
 \begin{figure}[htbp]
@@ -221,6 +219,27 @@ To test whether these gains hold across sample strata, we further partitioned th
     \caption{True vs.\ predicted $\log_{10}(k_{\text{cat}})$ on the 40\% homology-split test set (898 samples). Pearson $r=0.716$, $R^2=0.387$, MAE$=$0.90. Each point is one enzyme--substrate pair; color indicates local density.}
     \label{fig:scatter}
 \end{figure}
+
+\subsection{Failure-Mode Diagnostics}
+\label{sec:failure_diagnostics}
+
+Because the homology-split result preserves correlation but has moderate $R^2$, we added post-hoc diagnostics to identify where the model fails rather than reporting only aggregate scores. Three patterns emerged (Table~\ref{tab:failure_diagnostics}). First, predictions are dynamically compressed: the true $\log_{10}(k_{\text{cat}})$ range spans $-5.52$ to $6.03$, whereas the predicted range spans only $-1.30$ to $1.98$. The lowest true-kcat decile is over-predicted by 1.95 log units on average, while the highest decile is under-predicted by 2.04 log units. Second, DiffDock confidence does not provide a usable downstream uncertainty estimate. Third, EC-wise errors are not uniform: EC 5 retains positive trend correlation but strongly under-predicts high-rate samples. These diagnostics clarify that the model is best interpreted as a trend-preserving structure-aware predictor with calibration limitations in extreme kinetic regimes.
+
+\begin{table}[h]
+\centering
+\caption{Post-hoc failure-mode diagnostics on the homology-split and DiffDock subsets. Residuals are defined as predicted minus true $\log_{10}(k_{\text{cat}})$.}
+\label{tab:failure_diagnostics}
+\begin{tabular}{p{3.2cm}p{3.0cm}p{4.0cm}p{4.2cm}}
+\toprule
+Diagnostic & Subset & Key finding & Interpretation \\
+\midrule
+Global calibration & Homology test ($N=898$) & Prediction range $[-1.30, 1.98]$ vs.\ true range $[-5.52, 6.03]$ & Dynamic-range compression limits absolute calibration \\
+True-kcat deciles & Homology test ($N=898$) & Lowest decile bias $=+1.95$; highest decile bias $=-2.04$ & Low-rate enzymes are over-predicted; high-rate enzymes are under-predicted \\
+Docking confidence & DiffDock subset ($N=940$) & Confidence vs.\ absolute error: Pearson $r=0.027$, $p=0.41$ & DiffDock confidence is not a downstream error proxy \\
+EC-specific calibration & EC 5 ($N=31$) & Pearson $r=0.843$ but $R^2=0.059$; high-tertile bias $=-2.755$ & Trend is partly preserved, but high-rate EC 5 samples are poorly calibrated \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[htbp]
     \centering
