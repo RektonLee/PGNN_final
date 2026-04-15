@@ -20,6 +20,8 @@ Purpose: map every paper-relevant figure to its source file, data source, curren
 |---|---|---|---|---|
 | Prediction bias / calibration | `results/bias_calibration/fig_prediction_bias_calibration.png` | `scripts/analyze_prediction_bias.py` | Current | Shows dynamic-range compression in homology test predictions |
 | EC-specific calibration | `results/ec_calibration/fig_ec_calibration_diagnostics.png` | `scripts/analyze_ec_calibration.py` | Current | Shows EC-dependent bias and calibration slope; supports EC5 discussion |
+| Failure insight calibration | `results/failure_insights/fig_failure_insights_calibration.png` | `scripts/analyze_failure_insights.py` | Current with caution | Shows compression, residual sign flip, post-hoc calibration diagnostic, and squared-error concentration |
+| Error driver correlations | `results/failure_insights/fig_error_driver_correlations.png` | `scripts/analyze_failure_insights.py` | Current | Shows graph/substrate complexity descriptors are weak residual drivers |
 | Docking robustness | `results/docking_robustness/docking_robustness.png` | `scripts/analyze_docking_robustness.py` | Current | DiffDock confidence is not downstream error proxy |
 | Exploratory node IG | `paperwriting/figS12_node_feature_importance.png` | `scripts/analyze_feature_importance.py` | Exploratory only | Hypothesis generation only; do not use as strong feature importance |
 | Exploratory edge IG | `paperwriting/figS12_edge_feature_importance.png` | `scripts/analyze_feature_importance.py` | Exploratory only | Hypothesis generation only; quantitative comparison is scale-sensitive |

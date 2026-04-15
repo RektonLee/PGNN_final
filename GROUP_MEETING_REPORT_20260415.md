@@ -107,6 +107,46 @@
 
 ![Prediction bias calibration](results/bias_calibration/fig_prediction_bias_calibration.png)
 
+### 2.2b 新增 failure-insight 深挖实验
+
+新增脚本：`scripts/analyze_failure_insights.py`
+
+新增结果：
+
+- `results/failure_insights/failure_insights_summary.json`
+- `results/failure_insights/true_kcat_decile_error_contribution.csv`
+- `results/failure_insights/error_concentration.csv`
+- `results/failure_insights/error_driver_correlations.csv`
+- `results/failure_insights/fig_failure_insights_calibration.png`
+- `results/failure_insights/fig_error_driver_correlations.png`
+
+关键发现：
+
+| 指标 | 值 |
+|---|---:|
+| raw predicted-vs-true slope | 0.269 |
+| raw Pearson / R2 / MAE | 0.716 / 0.387 / 0.901 |
+| post-hoc 5-fold affine calibration R2 / MAE | 0.508 / 0.786 |
+| lowest + highest true-kcat deciles SSE share | 66.0% |
+| worst 10% absolute-error samples SSE share | 53.3% |
+| Spearman(error, n_nodes) | -0.002 |
+| Spearman(error, n_edges) | 0.004 |
+| Spearman(error, substrate heavy atoms) | -0.030 |
+| Spearman(error, sequence length) | 0.061 |
+
+解释：
+
+- 这是目前最有用的新 insight：模型不是完全没有信号，而是有明显 dynamic-range compression。
+- 极端低/高 kcat 是整体 R2/RMSE 的主要压力源；最低和最高 true-kcat decile 只占 20% 样本，却贡献 66.0% squared error。
+- cross-fitted affine calibration 只能作为 post-hoc diagnostic，不能写成真正部署结果；但它说明一部分误差来自校准斜率，而不是排序信号完全丢失。
+- 图规模、边数量、底物 heavy atoms、序列长度与误差都只有弱相关，说明主失败源不是“口袋图太大/底物太复杂”这种简单因素。
+
+图：
+
+![Failure insight calibration](results/failure_insights/fig_failure_insights_calibration.png)
+
+![Error driver correlations](results/failure_insights/fig_error_driver_correlations.png)
+
 ### 2.3 Corrected EC-wise 分析
 
 新增脚本：`scripts/analyze_ec_performance_from_predictions.py`

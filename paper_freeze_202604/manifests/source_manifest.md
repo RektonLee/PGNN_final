@@ -1,6 +1,6 @@
 # Source Manifest
 
-Generated: 2026-04-15T15:13:36+08:00
+Generated: 2026-04-15T15:33:55+08:00
 
 ## Files
 - `paper_freeze_202604/README.md`
@@ -10,11 +10,14 @@ Generated: 2026-04-15T15:13:36+08:00
 - `paper_freeze_202604/figures/main/test_kcat_prediction_scatter.png`
 - `paper_freeze_202604/figures/main/visualize.png`
 - `paper_freeze_202604/figures/supplementary/fig_ec_calibration_diagnostics.png`
+- `paper_freeze_202604/figures/supplementary/fig_error_driver_correlations.png`
+- `paper_freeze_202604/figures/supplementary/fig_failure_insights_calibration.png`
 - `paper_freeze_202604/figures/supplementary/fig_prediction_bias_calibration.png`
 - `paper_freeze_202604/manifests/advisor_update_20260415.md`
 - `paper_freeze_202604/manifests/checksums.sha256`
 - `paper_freeze_202604/manifests/deprecated_results.md`
 - `paper_freeze_202604/manifests/experiment_settings_and_results.md`
+- `paper_freeze_202604/manifests/failure_insights_report.md`
 - `paper_freeze_202604/manifests/figure_manifest.md`
 - `paper_freeze_202604/manifests/group_meeting_report_20260415.md`
 - `paper_freeze_202604/manifests/novelty_and_claim_evidence_matrix.md`
@@ -28,15 +31,21 @@ Generated: 2026-04-15T15:13:36+08:00
 - `paper_freeze_202604/manuscript/supplementary_info.md`
 - `paper_freeze_202604/results_core/baseline_significance.json`
 - `paper_freeze_202604/results_core/bias_calibration_summary.json`
+- `paper_freeze_202604/results_core/cross_fitted_calibration_folds.csv`
 - `paper_freeze_202604/results_core/docking_robustness.json`
 - `paper_freeze_202604/results_core/ec_calibration_summary.csv`
 - `paper_freeze_202604/results_core/ec_calibration_summary.json`
 - `paper_freeze_202604/results_core/ec_wise_corrected.csv`
+- `paper_freeze_202604/results_core/error_concentration.csv`
+- `paper_freeze_202604/results_core/error_driver_correlations.csv`
+- `paper_freeze_202604/results_core/failure_insights_summary.json`
 - `paper_freeze_202604/results_core/hom40_metrics.json`
 - `paper_freeze_202604/results_core/hom40_predictions.csv`
 - `paper_freeze_202604/results_core/true_kcat_bin_bias.csv`
+- `paper_freeze_202604/results_core/true_kcat_decile_error_contribution.csv`
 - `paper_freeze_202604/scripts_reproduce/analyze_docking_robustness.py`
 - `paper_freeze_202604/scripts_reproduce/analyze_ec_calibration.py`
 - `paper_freeze_202604/scripts_reproduce/analyze_ec_performance_from_predictions.py`
+- `paper_freeze_202604/scripts_reproduce/analyze_failure_insights.py`
 - `paper_freeze_202604/scripts_reproduce/analyze_prediction_bias.py`
 - `paper_freeze_202604/scripts_reproduce/analyze_significance.py`

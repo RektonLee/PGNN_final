@@ -333,6 +333,40 @@ corrected EC 核心结果：
 论文口径：
 
 - 模型存在 regression-to-the-mean / dynamic-range compression。
+- 低/高 true-kcat 极端区间是 R2/RMSE 的主要压力源。
+
+### 3.5.1 failure-insight diagnostics
+
+| 文件 | 用途 |
+|---|---|
+| `scripts/analyze_failure_insights.py` | 深挖 hom40 failure mode；合并 prediction、图统计、序列和底物 descriptor |
+| `results/failure_insights/failure_insights_summary.json` | 核心 insight JSON |
+| `results/failure_insights/true_kcat_decile_error_contribution.csv` | true-kcat decile 的 bias/MAE/SSE 贡献 |
+| `results/failure_insights/error_concentration.csv` | 最差 5/10/20% 样本对 SSE 的贡献 |
+| `results/failure_insights/error_driver_correlations.csv` | error 与图规模、底物 descriptor、序列长度的相关性 |
+| `results/failure_insights/fig_failure_insights_calibration.png` | calibration / residual / SSE concentration 图 |
+| `results/failure_insights/fig_error_driver_correlations.png` | error driver correlation 图 |
+
+核心发现：
+
+| 指标 | 值 |
+|---|---:|
+| raw predicted-vs-true slope | 0.269 |
+| raw Pearson / R2 / MAE | 0.716 / 0.387 / 0.901 |
+| post-hoc 5-fold affine calibration R2 / MAE | 0.508 / 0.786 |
+| lowest + highest true-kcat deciles SSE share | 66.0% |
+| worst 10% absolute-error samples SSE share | 53.3% |
+| Spearman(error, n_nodes) | -0.002 |
+| Spearman(error, n_edges) | 0.004 |
+| Spearman(error, substrate heavy atoms) | -0.030 |
+| Spearman(error, sequence length) | 0.061 |
+
+论文口径：
+
+- 这个实验不重训模型，是 post-hoc diagnostic。
+- affine calibration 使用 test labels，只能说明 calibration slope 问题，不能作为部署结果或新 SOTA 结果。
+- 更稳的结论是：PocketGNN 保留 trend signal，但 extreme kinetic regimes 支撑不足，导致输出动态范围被压缩。
+- 简单 graph/substrate complexity 变量不是主要误差来源，因此下一步应该优先考虑 calibration-aware loss、极端 kcat 样本支撑、assay condition 和 uncertainty calibration。
 - 这解释了 Pearson 仍可用但 R2/MAE 在极端 kcat 区间受限。
 - 这是 limitation + failure mode，不是要重训才能解释的问题。
 
@@ -360,7 +394,10 @@ corrected EC 核心结果：
 | Table S6 docking robustness | `results/docking_robustness/docking_robustness.json` | 可用 |
 | Table S7 density-aware confidence bins | `paperwriting/supplementary_info.md` 内表格 | 可用 |
 | Table S8 prediction bias bins | `results/bias_calibration/true_kcat_bin_bias.csv` | 可用 |
+| Table S10 failure insight diagnostics | `results/failure_insights/failure_insights_summary.json` | 可用；post-hoc diagnostic |
 | Figure S7 prediction bias | `results/bias_calibration/fig_prediction_bias_calibration.png` | 可用 |
+| Figure S9 failure insight calibration | `results/failure_insights/fig_failure_insights_calibration.png` | 可用；post-hoc diagnostic |
+| Figure S10 error driver correlations | `results/failure_insights/fig_error_driver_correlations.png` | 可用 |
 | Figure S6 IG/feature attribution | `paperwriting/figS12_*.png` | exploratory only |
 
 ### 4.3 论文冻结包

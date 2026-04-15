@@ -20,6 +20,8 @@
 
 现在论文会显得更充实一些，不是因为分数变好，而是因为分析更完整，能解释为什么结果是这样、模型哪里可靠、哪里不可靠。
 
+另外我又补了一个更深入的 failure-insight 分析：最低和最高 true-kcat decile 只占 20% 样本，但贡献了 66.0% 的 squared error；最差 10% absolute-error 样本贡献了 53.3% 的 squared error。这说明现在 R2/RMSE 不好看，很大程度是极端动力学区间导致的。模型的 predicted-vs-true slope 只有 0.269，说明它把动态范围压得很厉害；一个 post-hoc 5-fold affine calibration 诊断能把 R2 从 0.387 提到 0.508、MAE 从 0.901 降到 0.786。这个不能当部署结果，只能说明错误里有相当一部分是 calibration slope 问题，而不是模型完全没有排序信号。
+
 ## 具体新增内容
 
 ### 1. 主文新增 Failure-Mode Diagnostics
@@ -30,10 +32,30 @@
 
 - Global calibration：true range 是 `-5.52 to 6.03`，pred range 只有 `-1.30 to 1.98`。
 - True-kcat deciles：最低 decile 平均高估 `+1.95`，最高 decile 平均低估 `-2.04`。
+- Error concentration：最低和最高 true-kcat decile 贡献 `66.0%` squared error。
 - Docking confidence：confidence vs absolute error Pearson `0.027`, p=`0.41`。
 - EC5 calibration：Pearson `0.843`，但 R2 `0.059`，high-tertile bias `-2.755`。
 
 这张表的作用是承认结果不完美，但把不完美变成可分析的 failure mode。
+
+### 1b. 新增 failure-insight 深挖
+
+新增文件：
+
+- `scripts/analyze_failure_insights.py`
+- `results/failure_insights/failure_insights_summary.json`
+- `results/failure_insights/fig_failure_insights_calibration.png`
+- `results/failure_insights/fig_error_driver_correlations.png`
+
+核心结论：
+
+- raw predicted-vs-true slope 是 `0.269`，证明 dynamic-range compression 很强。
+- post-hoc 5-fold affine calibration 诊断：R2 `0.387 -> 0.508`，MAE `0.901 -> 0.786`。
+- lowest + highest true-kcat deciles 贡献 `66.0%` squared error。
+- worst 10% absolute-error samples 贡献 `53.3%` squared error。
+- n_nodes、n_edges、substrate heavy atoms、sequence length 与 error 的 Spearman 相关都很弱。
+
+这个分析可以帮我回答“为什么结果一般”：不是模型完全失效，而是极端 kcat 区间支撑不足 + 输出范围被压缩。
 
 ### 2. Supplementary 新增 EC-specific calibration
 

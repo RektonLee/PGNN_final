@@ -1,0 +1,154 @@
+{
+  "n_samples": 898,
+  "metadata_coverage": {
+    "sequence": 898,
+    "smiles": 898,
+    "valid_rdkit_molecules": 898
+  },
+  "calibration": {
+    "raw_metrics": {
+      "pearson": 0.716016939747992,
+      "spearman": 0.7128948690582608,
+      "r2": 0.38715814190301334,
+      "mae": 0.9005304890827394,
+      "rmse": 1.1973801106906823
+    },
+    "cross_fitted_affine_calibration_metrics": {
+      "pearson": 0.7130789759289857,
+      "spearman": 0.7068396870764412,
+      "r2": 0.5084616507272186,
+      "mae": 0.7856337936024373,
+      "rmse": 1.072349942759656
+    },
+    "in_sample_oracle_affine_calibration_metrics": {
+      "pearson": 0.716016939747992,
+      "spearman": 0.7128948690582608,
+      "r2": 0.5126802580060794,
+      "mae": 0.7837425919287333,
+      "rmse": 1.0677383274719532
+    },
+    "predicted_vs_true_slope": 0.2687149915956804,
+    "predicted_vs_true_intercept": 0.3486583437148282,
+    "true_vs_predicted_slope": 1.907896001490973,
+    "true_vs_predicted_intercept": -0.3338928699816842,
+    "raw_prediction_range": [
+      -1.3043246,
+      1.9809806
+    ],
+    "true_range": [
+      -5.5228786,
+      6.0293837
+    ],
+    "cross_fitted_calibrated_range": [
+      -2.900876430936521,
+      3.3446071447268197
+    ],
+    "residual_vs_true_pearson": -0.9414106515349772,
+    "note": "Cross-fitted affine calibration is a post-hoc diagnostic using held-out labels inside the test set; it is not a deployment-time result."
+  },
+  "extreme_true_deciles_sse_share": 0.6604157529658881,
+  "central_80_percent_metrics": {
+    "pearson": 0.5980777729155206,
+    "spearman": 0.61155674183873,
+    "r2": 0.3132874958517661,
+    "mae": 0.6257289074015321,
+    "rmse": 0.7803361987612735
+  },
+  "top_10_percent_error_sse_share": 0.5334564567720452,
+  "strongest_non_target_error_correlations": [
+    {
+      "feature": "pocket_radius_max",
+      "n": 898,
+      "pearson_r_with_abs_error": -0.11020550939909145,
+      "pearson_p": 0.0009397468982316341,
+      "spearman_r_with_abs_error": -0.0992840103790529,
+      "spearman_p": 0.002897323847127798,
+      "partial_pearson_after_true_kcat": -0.10296106418447844,
+      "partial_pearson_p": 0.002006192330255576,
+      "partial_n": 898
+    },
+    {
+      "feature": "hetero_atoms",
+      "n": 898,
+      "pearson_r_with_abs_error": -0.06575429882977404,
+      "pearson_p": 0.04885860788577891,
+      "spearman_r_with_abs_error": -0.07446341079961558,
+      "spearman_p": 0.025654034141348557,
+      "partial_pearson_after_true_kcat": -0.06316518174722745,
+      "partial_pearson_p": 0.058477398919415856,
+      "partial_n": 898
+    },
+    {
+      "feature": "tpsa",
+      "n": 898,
+      "pearson_r_with_abs_error": -0.05334944111436933,
+      "pearson_p": 0.11012869614135705,
+      "spearman_r_with_abs_error": -0.07011812487313426,
+      "spearman_p": 0.035652847917576856,
+      "partial_pearson_after_true_kcat": -0.05105159763502961,
+      "partial_pearson_p": 0.1263360326863427,
+      "partial_n": 898
+    },
+    {
+      "feature": "edge_angle_mean",
+      "n": 898,
+      "pearson_r_with_abs_error": 0.08091922486839999,
+      "pearson_p": 0.015288207449976955,
+      "spearman_r_with_abs_error": 0.06546543016589229,
+      "spearman_p": 0.049861403524518975,
+      "partial_pearson_after_true_kcat": 0.08732365607789205,
+      "partial_pearson_p": 0.008840659891539844,
+      "partial_n": 898
+    },
+    {
+      "feature": "avg_degree",
+      "n": 898,
+      "pearson_r_with_abs_error": 0.06200019204944611,
+      "pearson_p": 0.06329167163683763,
+      "spearman_r_with_abs_error": 0.0651986441641429,
+      "spearman_p": 0.050802788203323374,
+      "partial_pearson_after_true_kcat": 0.05690499869374615,
+      "partial_pearson_p": 0.08833290202112895,
+      "partial_n": 898
+    },
+    {
+      "feature": "rings",
+      "n": 898,
+      "pearson_r_with_abs_error": -0.07747350085128696,
+      "pearson_p": 0.02023951020170121,
+      "spearman_r_with_abs_error": -0.06358208572148424,
+      "spearman_p": 0.056830072837136016,
+      "partial_pearson_after_true_kcat": -0.06936204675151018,
+      "partial_pearson_p": 0.037694975505364874,
+      "partial_n": 898
+    },
+    {
+      "feature": "seq_len",
+      "n": 898,
+      "pearson_r_with_abs_error": 0.11263052843223603,
+      "pearson_p": 0.0007216410132243756,
+      "spearman_r_with_abs_error": 0.061304475849086174,
+      "spearman_p": 0.06631948596532043,
+      "partial_pearson_after_true_kcat": 0.1255783111324839,
+      "partial_pearson_p": 0.00016138408998305823,
+      "partial_n": 898
+    },
+    {
+      "feature": "edge_rbf_mean",
+      "n": 898,
+      "pearson_r_with_abs_error": -0.03635787728233494,
+      "pearson_p": 0.2764335672259869,
+      "spearman_r_with_abs_error": -0.04591235974898765,
+      "spearman_p": 0.16924057140006368,
+      "partial_pearson_after_true_kcat": -0.03590145523608236,
+      "partial_pearson_p": 0.28251165362508246,
+      "partial_n": 898
+    }
+  ],
+  "interpretation": [
+    "Raw predictions preserve rank but are compressed: predicted-vs-true slope is far below 1.",
+    "Cross-fitted affine recalibration improves MAE/RMSE/R2 diagnostically, indicating that a substantial part of the error is calibration rather than total signal loss.",
+    "The lowest and highest true-kcat deciles dominate squared error, so aggregate RMSE/R2 are driven by kinetic extremes.",
+    "Graph size, pocket radius, sequence length, and substrate descriptors show only weak correlations with absolute error; graph construction complexity is not the main failure driver."
+  ]
+}

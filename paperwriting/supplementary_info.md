@@ -283,6 +283,24 @@ This post-hoc diagnostic uses `results/ec_analysis_corrected/ec_aligned_predicti
 
 EC 5 is the clearest example where high rank/trend correlation coexists with poor absolute calibration: its high true-kcat tertile is under-predicted by 2.755 log units on average. This supports the main-text interpretation that EC-wise differences reflect calibration and sample-support effects rather than uniformly strong per-class generalization.
 
+### Table S10: Failure-mode insight diagnostics
+
+This diagnostic uses `scripts/analyze_failure_insights.py`, the current homology-split prediction file, and the aligned homology-split graph dataset. It is intended to explain where aggregate errors come from, not to introduce a new trained model. The cross-fitted affine recalibration row uses held-out labels post hoc within the test set and should therefore be interpreted only as a calibration diagnostic.
+
+| Diagnostic | Value | Interpretation |
+|------------|------:|----------------|
+| Raw predicted-vs-true slope | 0.269 | Predictions preserve ranking but compress the kinetic dynamic range |
+| Raw Pearson / R² / MAE | 0.716 / 0.387 / 0.901 | Main homology-split performance |
+| 5-fold post-hoc affine-calibrated R² / MAE | 0.508 / 0.786 | Diagnostic evidence that part of the error is affine calibration rather than complete signal loss |
+| Lowest + highest true-kcat deciles SSE share | 66.0% | Extreme kinetic regimes dominate RMSE and R² |
+| Worst 10% absolute-error samples SSE share | 53.3% | A small tail of failures contributes disproportionately to squared error |
+| Spearman(error, n_nodes) | -0.002 | Pocket graph size is not a meaningful error driver |
+| Spearman(error, n_edges) | 0.004 | Edge count is not a meaningful error driver |
+| Spearman(error, substrate heavy atoms) | -0.030 | Substrate size is not a meaningful error driver |
+| Spearman(error, sequence length) | 0.061 | Sequence length has at most weak association with error |
+
+The main conclusion is that the current homology-split limitation is primarily a calibration and kinetic-range-support problem. Simple graph-size, pocket-size, sequence-length, and substrate-size descriptors do not explain most residual variation, suggesting that future work should prioritize calibration-aware losses, better support for high/low $k_{cat}$ regimes, assay-condition modeling, and uncertainty calibration rather than treating graph construction size as the dominant failure source.
+
 ---
 
 ## Supplementary Figures
@@ -342,6 +360,23 @@ EC 5 is the clearest example where high rank/trend correlation coexists with poo
 - Mean true and predicted $\log_{10}(k_{cat})$ by EC class
 - EC-specific mean bias and calibration slopes
 - Pearson-vs-$R^2$ panel showing cases where trend preservation and absolute calibration diverge
+
+### Figure S9: Homology-Split Failure-Mode Insight Diagnostics
+
+`results/failure_insights/fig_failure_insights_calibration.png`
+
+- Raw prediction compression against the ideal calibration diagonal
+- Residual sign transition from low-kcat over-prediction to high-kcat under-prediction
+- Cross-fitted affine recalibration as a post-hoc diagnostic, not as a deployable model
+- Squared-error share by true-kcat decile, showing that kinetic extremes dominate aggregate error
+
+### Figure S10: Error Driver Correlations
+
+`results/failure_insights/fig_error_driver_correlations.png`
+
+- Spearman correlations between absolute error and target/graph/substrate descriptors
+- Target scale and prediction scale dominate error behavior
+- Graph size, edge count, substrate size, and sequence length show weak associations with absolute error
 
 ---
 

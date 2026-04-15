@@ -16,6 +16,9 @@ Purpose: list the result files that are allowed to support paper claims. If a nu
 | Prediction bias summary | `results/bias_calibration/bias_calibration_summary.json` | `scripts/analyze_prediction_bias.py` | Dynamic-range compression / regression-to-the-mean |
 | True-kcat bin bias table | `results/bias_calibration/true_kcat_bin_bias.csv` | `scripts/analyze_prediction_bias.py` | Supplementary Table S8 |
 | EC calibration summary | `results/ec_calibration/ec_calibration_summary.csv` | `scripts/analyze_ec_calibration.py` | Supplementary Table S9; EC5 calibration failure |
+| Failure insight summary | `results/failure_insights/failure_insights_summary.json` | `scripts/analyze_failure_insights.py` | Supplementary Table S10; dynamic-range compression and error concentration |
+| True-kcat decile error contribution | `results/failure_insights/true_kcat_decile_error_contribution.csv` | `scripts/analyze_failure_insights.py` | Squared-error share by kinetic regime |
+| Error driver correlations | `results/failure_insights/error_driver_correlations.csv` | `scripts/analyze_failure_insights.py` | Tests whether graph/substrate complexity explains residuals |
 | Docking robustness | `results/docking_robustness/docking_robustness.json` | `scripts/analyze_docking_robustness.py` | DiffDock confidence is not downstream error proxy |
 | Docking bin table | `results/docking_robustness/docking_robustness_by_bin.csv` | `scripts/analyze_docking_robustness.py` | Confidence tertile stability |
 
@@ -30,6 +33,10 @@ Purpose: list the result files that are allowed to support paper claims. If a nu
 | Global calibration bias | -0.149 | `results/bias_calibration/bias_calibration_summary.json` |
 | Prediction range | -1.30 to 1.98 | `results/bias_calibration/bias_calibration_summary.json` |
 | True range | -5.52 to 6.03 | `results/bias_calibration/bias_calibration_summary.json` |
+| Raw predicted-vs-true slope | 0.269 | `results/failure_insights/failure_insights_summary.json` |
+| Post-hoc affine-calibrated R2 / MAE | 0.508 / 0.786 | `results/failure_insights/failure_insights_summary.json`; diagnostic only |
+| Extreme true-kcat deciles SSE share | 66.0% | `results/failure_insights/failure_insights_summary.json` |
+| Worst 10% AE samples SSE share | 53.3% | `results/failure_insights/failure_insights_summary.json` |
 | EC5 Pearson | 0.843 | `results/ec_analysis_corrected/ec_wise_performance.csv` |
 | EC5 R2 | 0.059 | `results/ec_analysis_corrected/ec_wise_performance.csv` |
 | EC5 high-tertile bias | -2.755 | `results/ec_calibration/ec_calibration_summary.csv` |
