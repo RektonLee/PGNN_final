@@ -1,0 +1,114 @@
+# Cover Letter for Journal of Cheminformatics
+
+**Date**: [Current Date, e.g., May 8, 2026]
+
+**To**: The Editor-in-Chief
+**Journal**: Journal of Cheminformatics
+**Subject**: Submission of Research Article: "PocketGNN: A Cross-Modal Framework Unifying Local 3D Pocket Geometry and Global Sequence Semantics for Enzyme Kinetic Prediction"
+
+Dear Editor,
+
+We are pleased to submit our research article entitled **"PocketGNN: A Cross-Modal Framework Unifying Local 3D Pocket Geometry and Global Sequence Semantics for Enzyme Kinetic Prediction"** for consideration in the *Journal of Cheminformatics*.
+
+## Scientific Innovation and Significance
+
+Enzyme turnover number (kcat) prediction is a fundamental challenge in computational biocatalysis, with critical applications in enzyme engineering and metabolic pathway design. Our work introduces **PocketGNN**, a novel cross-modal deep learning framework that bridges two complementary representations:
+
+1. **Local High-Fidelity Geometry**: A 24-dimensional geometric edge encoding (RBF distances + angular + torsional features) that captures the stereochemical determinants of catalysis within the active pocket.
+
+2. **Global Evolutionary Semantics**: ESM-2 protein language model embeddings that provide long-range evolutionary context beyond the local pocket.
+
+## Key Contributions and Novelty
+
+Our work offers several innovations that align well with the scope of *Journal of Cheminformatics*:
+
+### 1. **Automated Docking-to-Pocket Pipeline**
+We demonstrate that DiffDock-based blind docking enables scalable pocket graph construction without manual binding-site annotation, making structure-aware enzyme modeling practical for thousands of enzyme-substrate pairs.
+
+### 2. **Leakage-Aware Evaluation**
+We employ a strict 40% sequence-identity homology split (898 test samples) to assess generalization to unseen enzyme families, achieving meaningful correlation (Pearson r=0.716, R²=0.387, MAE=0.90) under realistic out-of-distribution conditions.
+
+### 3. **Fair Baseline Comparison**
+We perform paired shared-sample comparisons with state-of-the-art methods (CatPred and CataPro) using rigorous statistical testing (5,000 permutation tests, 2,000 bootstrap iterations), showing significant improvements across all metrics (p=0.0002).
+
+### 4. **Comprehensive Failure-Mode Diagnostics**
+Beyond reporting aggregate metrics, we systematically analyze prediction errors, revealing:
+- Dynamic-range compression in extreme kinetic regimes
+- Heterogeneous performance across EC classes
+- Limitations of docking confidence as an error proxy
+- Scale-dependence of feature attribution methods
+
+## Suitability for Journal of Cheminformatics
+
+This work is particularly well-suited for *Journal of Cheminformatics* because it:
+
+- **Advances Methodology**: Introduces a novel cross-modal architecture for enzyme property prediction
+- **Emphasizes Reproducibility**: Provides complete hyperparameters, detailed methods, and open-source code
+- **Addresses Real-World Challenges**: Tackles data leakage and evaluation bias in enzyme machine learning
+- **Bridges Disciplines**: Integrates molecular docking, graph neural networks, and protein language models
+
+## Transparency and Open Science
+
+All code, trained models, and processed datasets will be made publicly available upon acceptance. We prioritize scientific transparency by acknowledging limitations (e.g., multi-seed evaluation, calibration challenges) and providing exploratory analysis rather than overclaiming mechanistic insights.
+
+## Submission Details
+
+- **Article Type**: Research Article (or Methodology)
+- **Suggested Reviewers**: We have identified 5 potential reviewers with expertise in enzyme kinetics, machine learning, and chemical informatics, with no conflicts of interest.
+- **Word Count**: Approximately [X] words (within journal limits)
+- **Figures/Tables**: [X] figures, [X] tables (all embedded in main manuscript)
+
+We confirm that:
+- This work has not been published previously and is not under consideration elsewhere
+- All authors have approved the manuscript and agree with its submission
+- There are no conflicts of interest to declare
+- All funding sources have been appropriately acknowledged
+
+We believe this work makes a valuable contribution to the cheminformatics community by providing a rigorous, scalable approach to enzyme kinetic prediction that balances innovation with transparency. We hope you will find our manuscript suitable for publication in the *Journal of Cheminformatics*.
+
+Thank you for your time and consideration. We look forward to your response.
+
+Sincerely,
+
+**Zihao Li**
+Ph.D. Candidate
+Department of Chemical Engineering
+Tsinghua University, Beijing, China
+Email: l-zh21@mails.tsinghua.edu.cn
+
+**Diannan Lu, Ph.D.**
+Corresponding Author
+Professor
+Department of Chemical Engineering
+Tsinghua University, Beijing, China
+Email: ludiannan@tsinghua.edu.cn
+
+---
+
+## Attachments to Include:
+1. Main manuscript (PDF): `gemini.pdf`
+2. Supplementary material (PDF): `supplementary_info.pdf` (to be converted)
+3. All figures and tables (embedded in manuscript)
+4. Code availability statement: GitHub repository link
+
+---
+
+## Additional Notes for Submission:
+
+### Suggested Academic Editors (if applicable):
+- [Name of editor specializing in machine learning/cheminformatics]
+- [Name of editor with expertise in enzyme modeling]
+
+### Subject Areas (to select in submission system):
+✅ Cheminformatics
+✅ Machine Learning
+✅ Molecular Modeling
+✅ Drug Discovery
+✅ Computational Biology
+
+### Keywords:
+Enzyme kinetics, Graph neural networks, Molecular docking, Protein language models, Structure-activity relationship, Deep learning, Out-of-distribution generalization
+
+---
+
+**Cover Letter is ready! Just fill in the bracketed information [ ] with actual details.**

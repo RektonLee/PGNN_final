@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository. 用中文回复！
 
 > **See also**: `PROJECT_DOCUMENTATION.md` for comprehensive project documentation including background, literature review, experimental results, and progress tracking. That document is the single source of truth for project status.
 

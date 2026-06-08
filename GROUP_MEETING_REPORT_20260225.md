@@ -1,8 +1,6 @@
 # PocketGNN项目组会报告
 
-**报告日期**: 2026年2月25日
-**报告人**: 李子豪
-**项目**: 基于图神经网络的酶催化常数预测
+
 **目标期刊**: Journal of Chemical Information and Modeling (JCIM)
 
 ---

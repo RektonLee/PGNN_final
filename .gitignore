@@ -25,6 +25,10 @@ experiments/
 *.ckpt
 *.safetensors
 
+# NumPy arrays (temporary data)
+*.npy
+*.npz
+
 # Molecular structure files
 *.pdb
 *.pdbqt
@@ -37,9 +41,60 @@ experiments/
 *.tsv
 runs_registry.csv
 
+# Archive files
+*.tar.gz
+*.tar
+*.zip
+*.rar
+
 # ============================================
-# External Tools & Dependencies
+# Temporary Project Reports & Notes
 # ============================================
+# Daily/weekly progress reports
+
+
+# Status and progress tracking
+STATUS_*.md
+PROGRESS_*.md
+PROJECT_SUMMARY_*.md
+FINAL_REPORT_*.md
+EXPERIMENT_SUMMARY_*.md
+TONIGHT_WORK_*.md
+
+# Temporary checklists and guides
+*_CHECKLIST.md
+*_GUIDE.md
+*_EXPLAINED.md
+
+# Draft scripts and temporary files
+check_*.py
+test_*.py
+temp_*.py
+*_setup.sh
+*_SETUP.sh
+
+# Paperwriting temporary files
+paperwriting/*_REPORT_*.md
+paperwriting/*_CHECKLIST.md
+paperwriting/TODAY_PROGRESS_*.md
+paperwriting/COVER_LETTER_*.md
+paperwriting/REVIEWER_RESPONSE_*.md
+paperwriting/DATA_CODE_AVAILABILITY.md
+paperwriting/SUPPLEMENTARY_MATERIAL_*.md
+
+# Root-level temporary markdowns (keep only important ones)
+0316.md
+SEMESTER_PLAN_5MIN*.md
+BASELINE_COMPARISON_EXPLAINED.md
+CITATION.cff
+MODEL_TRAINING_INVESTIGATION.md
+PAPER_CORRECTION_*.md
+PAPER_STATUS_*.md
+TECHNICAL_REPRODUCIBILITY_REPORT.md
+QUICK_REFERENCE_CARD.md
+
+# Gitignore backups
+.gitignore_*
 DiffDock/
 Diffdock/
 benchmark_tools/

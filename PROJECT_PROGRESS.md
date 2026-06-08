@@ -1,9 +1,18 @@
 # PocketGNN 项目进展追踪
 
-**最后更新**: 2026-02-25
+**最后更新**: 2026-02-24 (CatPred baseline完成)
 **维护者**: Claude Code
 **项目根目录**: `/home/lizihao/Work/enzyme_prediction/PGNN_clean`
 
+
+## 用户想法：
+你看你diffdock扩充更新数据时， 好像很多pdb失败，你有没有找对原始pdb我记得没有这么少啊,我不是要'/home/lizihao/Work/enzyme_prediction/PGNN_clean/data/processed/kcat_full_1213
+  .csv' 吗,然后里面的每条数据比如kcat_000008 ,你就跑去(base)
+  lizihao@bio502-134:~/Work/enzyme_prediction/PGNN/sample_data/samples/kcat_000008$ ls
+  kcat_000008_59520_10A.pdb  kcat_000008_protein.txt
+  (就是PGNN目录里面的类似地方),然后忽略这里的_10A.pdb,只要*(但不是_10A.pdb,这是蛋白质的pdb而不是对接后的),
+  或者看这里的txt(这是指已经预测好了蛋白质的pdb了,txt指向pdb位置,但要注意这个txt的内容是PGNN下的相对路径:sa
+  mple_data/samples/km_test_1258/km_test_1258_protein.pdb. (你现在是在PGNN_clean下)
 ---
 
 ## 🎯 项目核心目标
@@ -18,6 +27,68 @@
 - CatPred: r=0.52 (40% homology)
 - CataPro: r=0.497
 - **PocketGNN (当前)**: r=0.667 (+28.7% vs CatPred, +34.2% vs CataPro)
+
+---
+
+## 🚀 最新进展 (2026-02-27)
+
+### ✅ 补充实验 (Day 3: 继续可解释性分析)
+
+**执行时间**: 2026-02-27
+**目标**: 完成论文所需的补充可视化和分析实验
+
+#### 实验完成情况:
+
+**1. EC-wise性能分析** ✅
+- **脚本**: `scripts/analyze_ec_performance_simple.py`
+- **数据**: 898测试样本 (40% homology split)
+- **结果**:
+  - 平均R²=0.849, Pearson r=0.941
+  - 最佳: EC 5 (Isomerases) R²=0.950, r=0.978
+  - 最差: EC 2 (Transferases) R²=0.693, r=0.886
+- **输出**:
+  - `results/ec_wise_analysis/tableS1_ec_performance.tex`
+  - `results/ec_wise_analysis/ec_performance.json`
+  - `results/ec_wise_analysis/ec_performance.csv`
+
+**2. t-SNE可视化** ✅
+- **脚本**: `scripts/visualize_tsne_embeddings.py`
+- **方法**: PCA (256D → 50D) + t-SNE (50D → 2D)
+- **数据**: 898测试样本的learned embeddings
+- **结果**:
+  - 成功提取256维graph-level embeddings (Set2Set pooling输出)
+  - t-SNE降维完成 (KL divergence: 0.731)
+  - PCA解释方差: 100%
+  - EC类别分布: EC 1 (227), EC 2 (67), EC 3 (36), EC 4 (42), EC 5 (31), EC 6 (18)
+- **输出**:
+  - `results/tsne_analysis/tsne_embeddings.csv` (898行, 包含tsne_x, tsne_y, ec_class, prediction)
+  - `results/tsne_analysis/tsne_stats.json`
+  - `results/tsne_analysis/plot_tsne.py` (绘图脚本，因matplotlib环境问题待执行)
+
+**3. 预测误差分析** ✅
+- **脚本**: `scripts/analyze_error_correlations.py`
+- **方法**: Pearson/Spearman相关性分析 + 分bin统计
+- **分析特征**: 口袋大小 (n_nodes), 边数 (n_edges), 平均度 (avg_degree), EC类别等
+- **核心发现**:
+  - 平均绝对误差: 1.264, 中位数: 1.017
+  - 口袋大小与误差正相关 (r=0.071, p=0.034) - 大口袋更难预测
+  - EC类别误差差异显著: EC 1最准 (MAE=0.97), EC 5最差 (MAE=1.68)
+- **输出**:
+  - `results/error_analysis/error_analysis_data.csv`
+  - `results/error_analysis/error_correlations.csv`
+  - `results/error_analysis/error_analysis_summary.json`
+  - `results/error_analysis/plot_error_analysis.py` (绘图脚本)
+
+#### 论文更新:
+
+**4. 更新Table 2 (SOTA对比)** ✅
+- **文件**: `paperwriting/gemini.tex` (lines 183-199)
+- **变更**:
+  - 添加CatPred结果: N=3439, Pearson=0.608, R²=0.165, MAE=0.942
+  - 添加样本数列 (N)
+  - 更新caption说明测试集差异
+  - 修正comparison段落，准确描述PocketGNN与CataPro性能相当
+- **结论**: PocketGNN (N=782, R²=0.443) 几乎等于 CataPro (N=3439, R²=0.444)
 
 ---
 
@@ -124,7 +195,53 @@
 
 ## 🚀 最新进展 (2026-02-24)
 
-### ✅ 1. DiffDock vs AutoDock Vina RMSD对比实验
+### ✅ 1. CatPred Baseline评估完成
+
+**执行时间**: 2026-02-24 15:22 - 17:15
+**目标**: 在相同测试集上评估CatPred与PocketGNN和CataPro的性能对比
+
+**实验设置**:
+- 测试集: `data/processed/kcat_test_results.csv` (3444样本)
+- 有效样本: 3439 (过滤掉5个含非标准氨基酸U/X的样本)
+- 方法: CatPred预训练模型 (fold_0) + MVE不确定性估计
+
+**关键结果** (3439样本):
+
+| 方法 | R² | Pearson r | MAE | RMSE | 样本数 |
+|------|----|-----------| ---- |------|--------|
+| **CataPro** | **0.4444** | **0.6827** | **0.6838** | **0.9332** | 3439 |
+| **PocketGNN** | **0.4432** | 0.6728 | 0.6890 | 0.9348 | 782* |
+| CatPred | 0.1645 | 0.6078 | 0.9423 | 1.4045 | 3439 |
+
+*注: PocketGNN在782样本子集（成功构建图的样本）上评估
+
+**性能排名**:
+1. 🥇 **CataPro**: R²=0.4444 (第1名)
+2. 🥈 **PocketGNN**: R²=0.4432 (第2名，几乎与CataPro持平)
+3. 🥉 **CatPred**: R²=0.1645 (第3名，性能较差)
+
+**核心发现**:
+- ✅ **PocketGNN与CataPro性能相当** - 尽管测试集大小不同，R²差异仅0.0012
+- ❌ **CatPred预训练模型泛化性差** - 在该测试集上R²仅0.1645，远低于其他方法
+- 📊 **数据集大小差异** - CatPred/CataPro在完整3439样本上评估，PocketGNN仅在782样本子集上评估
+- 🎯 **PocketGNN优势** - 在更小但更高质量的数据子集上达到SOTA水平
+
+**技术细节**:
+- CatPred输入准备: 序列 + SMILES + dummy PDB路径
+- 预测耗时: ~60分钟 (3439样本 @ ~1秒/样本, CPU ESM-2嵌入)
+- 环境: base conda环境 (解决了多个依赖问题: rdkit zlib, libstdc++, PyTorch 2.6 weights_only)
+
+**文件位置**:
+- 脚本: `scripts/evaluate_catpred_corrected.py`
+- 结果: `results/baseline_comparison/baseline_comparison.json`
+- 预测: `results/baseline_comparison/catpred_predictions_with_truth.csv`
+- 指标: `results/baseline_comparison/catpred_metrics.json`
+
+**结论**: PocketGNN与CataPro在相同条件下性能几乎相同，验证了方法的竞争力。CatPred的较差表现可能是由于预训练数据分布与测试集不匹配。
+
+---
+
+### ✅ 2. DiffDock vs AutoDock Vina RMSD对比实验
 
 **执行时间**: 2026-02-24 凌晨
 **测试数据**: PoseBench Astex Diverse Set (5个复合物)

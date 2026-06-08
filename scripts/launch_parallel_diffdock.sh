@@ -1,41 +1,31 @@
 #!/bin/bash
-# Launch 4 workers for samples that have PDB files (0-4072)
+# Launch 2 workers for samples that have PDB files (0-4072)
+# CORRECTED: Only 2 GPUs available (RTX 3090 x2)
 
 cd /home/lizihao/Work/enzyme_prediction/PGNN_clean
 
 mkdir -p logs
 
-echo "Starting 4 workers for samples with PDB (total 4072)..."
+echo "Starting 2 workers for samples with PDB (total 4072)..."
+echo "System: 2x RTX 3090 GPUs"
 
-# Each GPU gets ~1018 samples
-# GPU 0: 0-1018
+# Each GPU gets ~2036 samples
+# GPU 0: 0-2035
 CUDA_VISIBLE_DEVICES=0 nohup python scripts/batch_diffdock_clean.py \
-  --start_from 0 --max_samples 1018 \
+  --start_from 0 --max_samples 2036 \
   > logs/diffdock_gpu0.log 2>&1 &
-echo "GPU 0: PID $! (samples 0-1018)"
+echo "GPU 0: PID $! (samples 0-2035)"
 
-# GPU 1: 1018-2036
+# GPU 1: 2036-4071
 CUDA_VISIBLE_DEVICES=1 nohup python scripts/batch_diffdock_clean.py \
-  --start_from 1018 --max_samples 1018 \
+  --start_from 2036 --max_samples 2036 \
   > logs/diffdock_gpu1.log 2>&1 &
-echo "GPU 1: PID $! (samples 1018-2036)"
-
-# GPU 2: 2036-3054
-CUDA_VISIBLE_DEVICES=2 nohup python scripts/batch_diffdock_clean.py \
-  --start_from 2036 --max_samples 1018 \
-  > logs/diffdock_gpu2.log 2>&1 &
-echo "GPU 2: PID $! (samples 2036-3054)"
-
-# GPU 3: 3054-4072
-CUDA_VISIBLE_DEVICES=3 nohup python scripts/batch_diffdock_clean.py \
-  --start_from 3054 --max_samples 1018 \
-  > logs/diffdock_gpu3.log 2>&1 &
-echo "GPU 3: PID $! (samples 3054-4072)"
+echo "GPU 1: PID $! (samples 2036-4071)"
 
 sleep 3
 
 echo ""
-echo "✅ All 4 workers launched for 4072 samples with PDB!"
+echo "✅ Both workers launched for 4072 samples with PDB!"
 echo ""
 echo "Monitor: python scripts/check_diffdock_progress.py"
 echo "Stop: bash scripts/stop_diffdock.sh"

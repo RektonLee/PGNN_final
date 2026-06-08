@@ -16,7 +16,7 @@
 \usepackage{algorithmic}
 \usepackage{caption}
 \usepackage{float}
-\graphicspath{{./}{../paperwriting/}{../figures/}}
+\graphicspath{{./}{../paperwriting/}{../figures/}{../figures/main/}{../../results/docking_comparison/}{../../results/ec_analysis_corrected/}{../../paperwriting/}}
 
 % --- Hyperlink Settings ---
 \hypersetup{
@@ -46,7 +46,7 @@ The enzyme turnover number ($k_{\text{cat}}$) is a pivotal kinetic parameter for
 
 To bridge this gap, we propose \textbf{PocketGNN}, a \emph{cross-modal} deep learning framework that synergizes the precision of local 3D geometry with the breadth of global 1D sequence semantics. PocketGNN introduces a high-fidelity graph representation of the active pocket, enriched with a 24-dimensional geometric edge encoding (RBF distances, bond-angle summary statistics, and dihedral-derived summary statistics) to capture the stereochemical determinants of catalysis. Crucially, this local structural view is fused with global evolutionary information extracted from pre-trained protein language models (ESM-2), creating a unified representation that spans spatial scales.
 
-Evaluated on a dataset derived from IntEnzyDB~\citep{yan2022intenzydb}, PocketGNN achieves strong correlation under a standard random split ($r=0.98$, $R^2=0.918$), which we treat as an in-distribution upper bound because homologous enzymes can still overlap across splits. Under a stricter 40\% sequence-identity split designed to test generalization to unseen enzyme families, the model attains $r=0.716$, $R^2=0.387$, and MAE$=0.90$ on an 898-sample test set. To ensure fair baseline comparison, we additionally performed paired evaluations on shared benchmark subsets, where PocketGNN outperforms both CatPred and CataPro across Pearson correlation, $R^2$, MAE, and RMSE (paired permutation test, $p=0.0002$ in both comparisons). Follow-up analyses further show heterogeneous behavior across EC classes and indicate that DiffDock confidence is not a reliable downstream error proxy among successfully constructed pocket graphs. More broadly, PocketGNN reframes enzyme kinetic prediction from family-prior-dominated inference toward scalable, structure-aware representation learning under leakage-aware evaluation, while acknowledging that quantitative mechanistic attribution for mixed categorical and continuous graph features requires additional normalization-aware validation.
+Evaluated on a dataset derived from IntEnzyDB~\citep{yan2022intenzydb}, PocketGNN achieves meaningful generalization under a strict 40\% sequence-identity split designed to test generalization to unseen enzyme families, attaining $r=0.716$, $R^2=0.387$, and MAE$=0.90$ on an 898-sample test set. For reference, under a standard random split ($r=0.98$, $R^2=0.918$), which we treat as an in-distribution upper bound due to homologous overlap across splits, the model achieves strong correlation. To ensure fair baseline comparison, we additionally performed paired evaluations on shared benchmark subsets using paired permutation tests (5,000 permutations) and 95\% bootstrap confidence intervals (2,000 bootstrap iterations), where PocketGNN outperforms both CatPred and CataPro across Pearson correlation, $R^2$, MAE, and RMSE ($p=0.0002$ in both comparisons). Follow-up analyses further show heterogeneous behavior across EC classes and indicate that DiffDock confidence is not a reliable downstream error proxy among successfully constructed pocket graphs. More broadly, PocketGNN reframes enzyme kinetic prediction from family-prior-dominated inference toward scalable, structure-aware representation learning under leakage-aware evaluation, while acknowledging that quantitative mechanistic attribution for mixed categorical and continuous graph features requires additional normalization-aware validation.
 \end{abstract}
 
 \paragraph{Keywords:} Enzyme kinetics, Graph neural networks, Molecular docking, Interpretability, Catalytic turnover number, Protein language models
@@ -132,14 +132,17 @@ PocketGNN employs a multi-branch architecture to fuse information across modalit
 \subsubsection{Local Branch: Geometry-Enhanced Graph Encoder}
 The active site is modeled as a geometric graph.
 \begin{itemize}
-    \item \textbf{Node Features (52-dim)}: Atom-level descriptors including element type, residue identity, ligand/protein indicator, nearest-neighbor distance, electronic features, basic atomic properties, secondary-structure one-hot features, and scaled solvent accessibility.
+    \item \textbf{Node Features (52-dim)}: Atom-level descriptors including element type, residue identity, ligand/protein indicator, nearest-neighbor distance, electronic features, basic atomic properties, secondary-structure one-hot features, and scaled solvent accessibility. These features span different scales: one-hot categorical variables (e.g., element, residue type), count-like descriptors (e.g., valence electrons), and continuous physicochemical properties (e.g., atomic mass, electronegativity).
     \item \textbf{Geometric Edge Encoding (24-dim)}: To capture the stereochemistry, we employ an edge featurization $\mathbf{e}_{ij}$ comprising:
     \begin{itemize}
-        \item \textbf{Radial}: 16-dim Gaussian RBF encoding of distances.
-        \item \textbf{Angular}: 4-dim summary statistics derived from bond-angle neighborhoods around each edge.
-        \item \textbf{Torsional}: 4-dim summary statistics derived from local dihedral configurations, capturing conformational flexibility.
+        \item \textbf{Radial}: 16-dim Gaussian RBF encoding of distances (approximately 0--1 range).
+        \item \textbf{Angular}: 4-dim summary statistics derived from bond-angle neighborhoods around each edge (approximately -1 to 1 range).
+        \item \textbf{Torsional}: 4-dim summary statistics derived from local dihedral configurations, capturing conformational flexibility (approximately -1 to 1 range).
     \end{itemize}
 \end{itemize}
+\paragraph{Feature Scaling Considerations.}
+The node features mix categorical, count-based, and continuous variables with different numerical scales. To maintain predictive consistency, training and inference use the same feature scaling protocol. One-hot categorical variables are used as-is (binary 0/1), continuous atomic properties are used in their natural units (e.g., atomic mass in daltons), and RBF/angular features are inherently bounded. This mixed-scale approach works for prediction because the model learns appropriate weights during training, but it complicates feature attribution: raw gradient magnitudes or zero-baseline Integrated Gradients are not directly comparable across feature types without additional normalization-aware perturbation experiments. We therefore treat attribution results as exploratory (Section~\ref{sec:interpretability}) rather than as quantitative mechanistic proofs.
+
 A Graph Attention Network (GAT)~\citep{velickovic2018graph} processes this graph, where attention weights are modulated by these geometric edge features, ensuring that the message passing respects the spatial configuration of the pocket.
 
 \subsubsection{Global Branch: Sequence Semantics Fusion}
@@ -194,7 +197,7 @@ Direct comparison between public baselines is complicated by non-identical sampl
 
 \begin{table}[h]
 \centering
-\caption{Paired comparison with public baselines on shared benchmark subsets. Each two-row block uses the exact same samples for both methods; paired permutation tests indicate significant improvements for PocketGNN across Pearson correlation, $R^2$, MAE, and RMSE in both blocks ($p=0.0002$ for PocketGNN vs.\ CatPred and PocketGNN vs.\ CataPro).}
+\caption{Paired comparison with public baselines on shared benchmark subsets. Each two-row block uses the exact same samples for both methods. Statistical significance assessed via paired permutation tests (5,000 permutations) with 95\% bootstrap confidence intervals (2,000 bootstrap iterations); all improvements are significant ($p=0.0002$ for PocketGNN vs.\ CatPred and PocketGNN vs.\ CataPro across all metrics).}
 \label{tab:sota_comparison}
 \begin{tabular}{llccccc}
 \toprule
@@ -322,7 +325,7 @@ Our study has several limitations that warrant future investigation:
 
     \item \textbf{Multi-substrate Reactions}: Our current framework handles single-substrate reactions. Extending to multi-substrate systems (e.g., reactant concatenation as in CatPred) would broaden applicability.
 
-    \item \textbf{Run-to-run Variability}: The main tables report selected checkpoints for each split rather than mean$\pm$std across multiple random seeds. Future work should add multi-seed evaluation to quantify training variance more rigorously.
+    \item \textbf{Run-to-run Variability}: The main tables report selected checkpoints for each split rather than mean$\pm$std across multiple random seeds. While we use fixed seeds for data splitting and model initialization (seed=42 for splits, seed=20260315 for significance testing), we do not report multi-seed training variance. Future work should add multi-seed evaluation (3--5 random seeds) to quantify training stability and confidence intervals more rigorously.
 
     \item \textbf{Docking Dependency}: The quality of pocket extraction depends on DiffDock's accuracy. Although DiffDock confidence is not a reliable proxy for downstream prediction error on 940 successfully constructed graphs, confidence scores are not equivalent to experimental pose accuracy. Future work should expand validation on holo structures with known ligand poses.
 

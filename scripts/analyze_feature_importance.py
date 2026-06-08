@@ -46,7 +46,43 @@ sys.path.insert(0, str(Path(__file__).parent.parent / 'src'))
 from GNN_model import PocketGNNKcatOnly
 
 
-def load_model(model_path, device='cuda'):
+def infer_layer_count_from_state_dict(state_dict):
+    """Infer GNN layer count from att_layers.* keys."""
+    layer_indices = set()
+    for key in state_dict.keys():
+        if key.startswith('att_layers.'):
+            parts = key.split('.')
+            if len(parts) > 1 and parts[1].isdigit():
+                layer_indices.add(int(parts[1]))
+    if not layer_indices:
+        return 3
+    return max(layer_indices) + 1
+
+
+def build_node_feature_names(node_dim):
+    """
+    Build node feature names that match the current dataset dimension.
+    Keeps canonical 52 names and appends generic names if node_dim > 52.
+    """
+    base_names = [
+        # Element type (10-dim)
+        'C', 'N', 'O', 'S', 'P', 'F', 'Cl', 'Br', 'I', 'H',
+        # Residue type (21-dim)
+        'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'ILE',
+        'LEU', 'LYS', 'MET', 'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL', 'LIG',
+        # Other (21-dim)
+        'ligand_flag', 'min_distance',
+        'elec_0', 'elec_1', 'elec_2', 'elec_3', 'elec_4', 'elec_5', 'elec_6', 'elec_7',
+        'elec_8', 'elec_9', 'elec_10', 'elec_11', 'elec_12', 'elec_13', 'elec_14', 'elec_15',
+        'mass', 'electronegativity', 'radius'
+    ]
+    if node_dim <= len(base_names):
+        return base_names[:node_dim]
+    extra = [f'node_extra_{i}' for i in range(node_dim - len(base_names))]
+    return base_names + extra
+
+
+def load_model(model_path, node_input_dim, edge_input_dim, device='cuda'):
     """
     Load trained PocketGNN model with automatic config inference
 
@@ -68,7 +104,7 @@ def load_model(model_path, device='cuda'):
         state_dict = checkpoint.get('model_state_dict', checkpoint)
 
         hidden_dim = state_dict['node_encoder.weight'].shape[0]
-        num_layers = sum(1 for k in state_dict.keys() if k.startswith('att_layers.') and '.lin.weight' in k)
+        num_layers = infer_layer_count_from_state_dict(state_dict)
 
         # Infer heads from att_src shape [1, heads, out_per_head]
         if 'att_layers.0.att_src' in state_dict:
@@ -76,8 +112,8 @@ def load_model(model_path, device='cuda'):
         else:
             heads = 4
 
-        # Infer use_mlp_layernorm from mlp.0 shape
-        use_mlp_layernorm = len(state_dict['mlp.0.weight'].shape) == 1
+        # Infer use_mlp_layernorm from checkpoint keys
+        use_mlp_layernorm = 'mlp.0.weight' in state_dict and len(state_dict['mlp.0.weight'].shape) == 1
 
         config = {
             'hidden_dim': hidden_dim,
@@ -93,8 +129,8 @@ def load_model(model_path, device='cuda'):
 
     # Initialize model
     model = PocketGNNKcatOnly(
-        node_input_dim=52,
-        edge_input_dim=24,
+        node_input_dim=node_input_dim,
+        edge_input_dim=edge_input_dim,
         hidden_dim=config.get('hidden_dim', 128),
         num_layers=config.get('num_layers', 3),
         heads=config.get('heads', 4),
@@ -452,13 +488,22 @@ def main():
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    print(f"🚀 Loading model from: {args.model}")
-    model, config = load_model(args.model, device=args.device)
-    print(f"✅ Model loaded: {config}")
-
     print(f"\n📊 Loading test dataset: {args.test_dataset}")
     test_dataset = torch.load(args.test_dataset, weights_only=False)
     print(f"✅ Test dataset loaded: {len(test_dataset)} samples")
+
+    node_input_dim = test_dataset[0].x.shape[1]
+    edge_input_dim = test_dataset[0].edge_attr.shape[1]
+    print(f"   Detected feature dims: node={node_input_dim}, edge={edge_input_dim}")
+
+    print(f"🚀 Loading model from: {args.model}")
+    model, config = load_model(
+        args.model,
+        node_input_dim=node_input_dim,
+        edge_input_dim=edge_input_dim,
+        device=args.device
+    )
+    print(f"✅ Model loaded: {config}")
 
     # Select subset for IG computation
     np.random.seed(42)
@@ -496,22 +541,13 @@ def main():
     print(f"✅ Edge feature attributions computed: {edge_attributions.shape}")
 
     # Save attributions to CSV
-    node_feature_names = [
-        # Element type (10-dim)
-        'C', 'N', 'O', 'S', 'P', 'F', 'Cl', 'Br', 'I', 'H',
-        # Residue type (21-dim)
-        'ALA', 'ARG', 'ASN', 'ASP', 'CYS', 'GLN', 'GLU', 'GLY', 'HIS', 'ILE',
-        'LEU', 'LYS', 'MET', 'PHE', 'PRO', 'SER', 'THR', 'TRP', 'TYR', 'VAL', 'LIG',
-        # Other (21-dim)
-        'ligand_flag', 'min_distance',
-        'elec_0', 'elec_1', 'elec_2', 'elec_3', 'elec_4', 'elec_5', 'elec_6', 'elec_7',
-        'elec_8', 'elec_9', 'elec_10', 'elec_11', 'elec_12', 'elec_13', 'elec_14', 'elec_15',
-        'mass', 'electronegativity', 'radius'
-    ]
-
-    edge_feature_names = [f'RBF_{i}' for i in range(16)] + \
-                        [f'Angle_{i}' for i in range(4)] + \
-                        [f'Dihedral_{i}' for i in range(4)]
+    node_feature_names = build_node_feature_names(len(node_attributions))
+    if len(edge_attributions) == 24:
+        edge_feature_names = [f'RBF_{i}' for i in range(16)] + \
+                            [f'Angle_{i}' for i in range(4)] + \
+                            [f'Dihedral_{i}' for i in range(4)]
+    else:
+        edge_feature_names = [f'edge_feat_{i}' for i in range(len(edge_attributions))]
 
     node_df = pd.DataFrame({
         'feature_name': node_feature_names,
